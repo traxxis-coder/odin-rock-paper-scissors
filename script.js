@@ -13,4 +13,9 @@ function getComputerChoice() {
     };
 }
 
-console.log(getComputerChoice());
+// create function getUserChoice to prompt the user and return their answer
+function getUserChoice() {
+    let userChoice = prompt("Enter 'rock', 'paper', or 'scissors'", "");
+    // doesn't check if user enters a valid value, fix this later
+    return userChoice;
+}
