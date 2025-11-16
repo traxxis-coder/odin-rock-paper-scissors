@@ -65,6 +65,16 @@ function playRound(userChoice, computerChoice) {
             Number(computerScore.textContent++);
         }
     }
+    // end the game and announce winner once someone has 5 points
+    if (playerScore.textContent == 5) {
+        para = document.createElement("p");
+        para.textContent = "You earned 5 points! You win the game!";
+        container.appendChild(para);
+    } else if (computerScore.textContent == 5) {
+        para = document.createElement("p");
+        para.textContent = "The computer earned 5 points! Sorry, you lose. Better luck next time!";
+        container.appendChild(para);
+    }
 }
 
 const buttons = document.querySelectorAll("button");
