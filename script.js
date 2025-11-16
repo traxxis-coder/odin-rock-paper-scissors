@@ -16,64 +16,42 @@ function getComputerChoice() {
 // create function to run one round - get user and computer choice, compare them and declare winner
 function playRound(userChoice, computerChoice) {
     // tell the user who played what
-    let para = document.createElement("p");
-    para.textContent = `You played ${userChoice}.`;
-    container.appendChild(para);
+    paraUser.textContent = `You played ${userChoice}.`;
 
-    para = document.createElement("p");
-    para.textContent = `The computer played ${computerChoice}.`;
-    container.appendChild(para);
+    paraComputer.textContent = `The computer played ${computerChoice}.`;
     // determine winner of the round, increment winner's score
     if (userChoice == computerChoice) {
-        para = document.createElement("p");
-        para.textContent = "It's a tie! No points this round!";
-        container.appendChild(para);
+        paraResult.textContent = "It's a tie! No points this round!";
     } else if (userChoice == "paper") {
         if (computerChoice == "rock") {
-            para = document.createElement("p");
-            para.textContent = "You win! Paper beats rock!";
-            container.appendChild(para);
+            paraResult.textContent = "You win! Paper beats rock!";
             Number(playerScore.textContent++);
         } else {
-            para = document.createElement("p");
-            para.textContent = "Sorry, you lose! Scissors beat paper!";
-            container.appendChild(para);
+            paraResult.textContent = "Sorry, you lose! Scissors beat paper!";
             Number(computerScore.textContent++);
         };
     } else if (userChoice == "rock") {
         if (computerChoice == "paper") {
-            para = document.createElement("p");
-            para.textContent = "Sorry, you lose! Paper beats rock!";
-            container.appendChild(para);
+            paraResult.textContent = "Sorry, you lose! Paper beats rock!";
             Number(computerScore.textContent++);
         } else {
-            para = document.createElement("p");
-            para.textContent = "You win! Rock beats scissors!";
-            container.appendChild(para);
+            paraResult.textContent = "You win! Rock beats scissors!";
             Number(playerScore.textContent++);
         }
     } else if (userChoice == "scissors") {
         if (computerChoice == "paper") {
-            para = document.createElement("p");
-            para.textContent = "You win! Scissors beat paper!";
-            container.appendChild(para);
+            paraResult.textContent = "You win! Scissors beat paper!";
             Number(playerScore.textContent++);
         } else {
-            para = document.createElement("p");
-            para.textContent = "Sorry, you lose! Rock beats scissors!";
-            container.appendChild(para);
+            paraResult.textContent = "Sorry, you lose! Rock beats scissors!";
             Number(computerScore.textContent++);
         }
     }
     // end the game and announce winner once someone has 5 points
     if (playerScore.textContent == 5) {
-        para = document.createElement("p");
-        para.textContent = "You earned 5 points! You win the game!";
-        container.appendChild(para);
+        paraOver.textContent = "You earned 5 points! You win the game!";
     } else if (computerScore.textContent == 5) {
-        para = document.createElement("p");
-        para.textContent = "The computer earned 5 points! Sorry, you lose. Better luck next time!";
-        container.appendChild(para);
+        paraOver.textContent = "The computer earned 5 points! Sorry, you lose. Better luck next time!";
     }
 }
 
@@ -88,3 +66,7 @@ const playerScore = document.querySelector("#playerScore");
 const computerScore = document.querySelector("#computerScore");
 
 const container = document.querySelector("#container");
+const paraUser = document.querySelector("#userChoice");
+const paraComputer = document.querySelector("#computerChoice");
+const paraResult = document.querySelector("#result");
+const paraOver = document.querySelector("#gameOver");
