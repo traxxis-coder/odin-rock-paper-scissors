@@ -13,46 +13,57 @@ function getComputerChoice() {
     };
 }
 
-// create function getUserChoice to prompt the user and return their answer
-function getUserChoice() {
-    let userChoice = prompt("Enter 'rock', 'paper', or 'scissors'", "");
-    // doesn't check if user enters a valid value, fix this later
-    return userChoice;
-}
-
-
-
 // create function to run one round - get user and computer choice, compare them and declare winner
 function playRound(userChoice, computerChoice) {
-    // make userChoice case-incensitive
-    userChoice = userChoice.toLowerCase();
     // tell the user who played what
-    console.log(`You played ${userChoice}.`);
-    console.log(`The computer played ${computerChoice}.`);
+    let para = document.createElement("p");
+    para.textContent = `You played ${userChoice}.`;
+    container.appendChild(para);
+
+    para = document.createElement("p");
+    para.textContent = `The computer played ${computerChoice}.`;
+    container.appendChild(para);
     // determine winner of the round, increment winner's score
     if (userChoice == computerChoice) {
-        console.log("It's a tie! No points this round!");
+        para = document.createElement("p");
+        para.textContent = "It's a tie! No points this round!";
+        container.appendChild(para);
     } else if (userChoice == "paper") {
         if (computerChoice == "rock") {
-            console.log("You win! Paper beats rock!");
+            para = document.createElement("p");
+            para.textContent = "You win! Paper beats rock!";
+            container.appendChild(para);
+            Number(playerScore.textContent++);
         } else {
-            console.log("Sorry, you lose! Scissors beat paper!");
+            para = document.createElement("p");
+            para.textContent = "Sorry, you lose! Scissors beat paper!";
+            container.appendChild(para);
+            Number(computerScore.textContent++);
         };
     } else if (userChoice == "rock") {
         if (computerChoice == "paper") {
-            console.log("Sorry, you lose! Paper beats rock!");
+            para = document.createElement("p");
+            para.textContent = "Sorry, you lose! Paper beats rock!";
+            container.appendChild(para);
+            Number(computerScore.textContent++);
         } else {
-            console.log("You win! Rock beats scissors!");
+            para = document.createElement("p");
+            para.textContent = "You win! Rock beats scissors!";
+            container.appendChild(para);
+            Number(playerScore.textContent++);
         }
     } else if (userChoice == "scissors") {
         if (computerChoice == "paper") {
-            console.log("You win! Scissors beat paper!");
+            para = document.createElement("p");
+            para.textContent = "You win! Scissors beat paper!";
+            container.appendChild(para);
+            Number(playerScore.textContent++);
         } else {
-            console.log("Sorry, you lose! Rock beats scissors!");
+            para = document.createElement("p");
+            para.textContent = "Sorry, you lose! Rock beats scissors!";
+            container.appendChild(para);
+            Number(computerScore.textContent++);
         }
-    } else {
-        // this triggers, if the user enters something other than "rock", "paper", or "scissors"
-        console.log("You didn't enter a valid option. No-one gets points this round.");
     }
 }
 
@@ -62,5 +73,8 @@ buttons.forEach((button) => {
         playRound(button.id, getComputerChoice());
     });
 });
+
+const playerScore = document.querySelector("#playerScore");
+const computerScore = document.querySelector("#computerScore");
 
 const container = document.querySelector("#container");
